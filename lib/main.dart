@@ -3,8 +3,8 @@ import 'dart:async';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_crashlytics/firebase_crashlytics.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:threshold/core/router.dart';
 import 'package:threshold/core/services/connectivity_watcher.dart';
 import 'package:threshold/core/services/remote_config_service.dart';
@@ -90,6 +90,11 @@ class ThresholdApp extends ConsumerWidget {
       theme: ThemeData(
         colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF1E56B2)),
         useMaterial3: true,
+        // material_ui lightened these to 32%; keep the dimming the app had.
+        dialogTheme: const DialogThemeData(barrierColor: Colors.black54),
+        bottomSheetTheme: const BottomSheetThemeData(
+          modalBarrierColor: Colors.black54,
+        ),
       ),
       darkTheme: ThemeData(
         colorScheme: ColorScheme.fromSeed(
@@ -97,6 +102,11 @@ class ThresholdApp extends ConsumerWidget {
           brightness: Brightness.dark,
         ),
         useMaterial3: true,
+        // material_ui lightened these to 32%; keep the dimming the app had.
+        dialogTheme: const DialogThemeData(barrierColor: Colors.black54),
+        bottomSheetTheme: const BottomSheetThemeData(
+          modalBarrierColor: Colors.black54,
+        ),
       ),
       routerConfig: router,
       // Tapping anywhere outside a text field closes the keyboard. iOS

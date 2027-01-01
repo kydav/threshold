@@ -1,6 +1,6 @@
 import 'dart:typed_data';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:threshold/features/templates/data/form_capture_service.dart';
 
 /// Shows the scanned pages before anything is read, so a blurry or
