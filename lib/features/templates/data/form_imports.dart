@@ -175,7 +175,11 @@ class FormImports extends Notifier<List<PendingImport>>
         pdf: source.existsSync() ? await source.readAsBytes() : null,
       );
       if (job.isDone) {
-        return _finish(item.copyWith(jobId: job.jobId), job, pages: pages);
+        return await _finish(
+          item.copyWith(jobId: job.jobId),
+          job,
+          pages: pages,
+        );
       }
       await _put(item.copyWith(status: ImportStatus.reading, jobId: job.jobId));
       _schedule();
