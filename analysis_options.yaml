@@ -11,6 +11,9 @@ analyzer:
     - "android/build/**"
     - "**/SourcePackages/**"
     - "ios/Pods/**"
+    - android/**
+    - ios/**
+    - web/**
 
 linter:
   rules:
